@@ -254,7 +254,7 @@ select.status-sel:focus{border-color:var(--accent)}
       <button class="sb-item" data-page="reports" onclick="goto(this)"><span class="icon"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span> Reports</button>
       <button class="sb-item" data-page="inventory" onclick="goto(this)"><span class="icon"><svg viewBox="0 0 24 24"><path d="M5 8h14M5 8a2 2 0 1 0 0-4h14a2 2 0 1 0 0 4M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8m-9 4h4"/></svg></span> Inventory <span class="badge-dot" id="lowStockDot" style="display:none"></span></button>
       <button class="sb-item" data-page="reviews" onclick="goto(this)"><span class="icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span> Reviews <span class="badge-dot" id="reviewsDot" style="display:none"></span></button>
-      <button class="sb-item" data-page="black-november" onclick="goto(this)"><span class="icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span> Black November</button>
+      <button class="sb-item" data-page="christmas" onclick="goto(this)"><span class="icon"><svg viewBox="0 0 24 24"><path d="M12 2L8 10H3l7 6-2.5 7L12 19l4.5 4L14 16l7-6h-5L12 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span> Christmas</button>
       <button class="sb-item" data-page="feedback" onclick="goto(this)"><span class="icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span> Feedback <span class="badge-dot" id="feedbackDot" style="display:none"></span></button>
       <div class="sb-section">Other</div>
       <button class="sb-item" data-page="analytics" onclick="goto(this)"><span class="icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span> Analytics</button>
@@ -528,29 +528,29 @@ select.status-sel:focus{border-color:var(--accent)}
       </div>
     </div>
 
-    <!-- BLACK NOVEMBER -->
-    <div class="page page-hidden" id="page-black-november">
+    <!-- CHRISTMAS -->
+    <div class="page page-hidden" id="page-christmas">
       <div class="card" style="margin-bottom:1.5rem">
-        <div class="card-header"><span class="card-title">Black November Configuration</span></div>
+        <div class="card-header"><span class="card-title">🎄 Christmas Campaign Configuration</span></div>
         <div style="padding:1.25rem;display:flex;flex-wrap:wrap;gap:1.25rem;align-items:flex-end">
           <div>
             <label style="font-size:.8rem;font-weight:600;color:var(--text-muted);display:block;margin-bottom:4px">Status</label>
-            <button class="toggle" id="bnActiveToggle" onclick="toggleBnActive()">Loading…</button>
+            <button class="toggle" id="xmasActiveToggle" onclick="toggleXmasActive()">Loading…</button>
           </div>
           <div>
             <label style="font-size:.8rem;font-weight:600;color:var(--text-muted);display:block;margin-bottom:4px">Start Date</label>
-            <input type="datetime-local" id="bnStartDate" style="padding:.45rem .7rem;border:1px solid var(--border);border-radius:8px;font-size:.88rem">
+            <input type="datetime-local" id="xmasStartDate" style="padding:.45rem .7rem;border:1px solid var(--border);border-radius:8px;font-size:.88rem">
           </div>
           <div>
             <label style="font-size:.8rem;font-weight:600;color:var(--text-muted);display:block;margin-bottom:4px">End Date</label>
-            <input type="datetime-local" id="bnEndDate" style="padding:.45rem .7rem;border:1px solid var(--border);border-radius:8px;font-size:.88rem">
+            <input type="datetime-local" id="xmasEndDate" style="padding:.45rem .7rem;border:1px solid var(--border);border-radius:8px;font-size:.88rem">
           </div>
-          <button class="btn btn-primary btn-sm" onclick="saveBnConfig()">Save Config</button>
+          <button class="btn btn-primary btn-sm" onclick="saveXmasConfig()">Save Config</button>
         </div>
       </div>
       <div class="card">
-        <div class="card-header"><span class="card-title">Products in Black November</span><span class="badge" id="bnCount" style="background:#f59e0b22;color:#b45309">0 items</span></div>
-        <div class="tbl-wrap" id="bnProdsWrap"><div class="loading-state">Loading…</div></div>
+        <div class="card-header"><span class="card-title">Products in Christmas Sale</span><span class="badge" id="xmasCount" style="background:#dc262622;color:#dc2626">0 items</span></div>
+        <div class="tbl-wrap" id="xmasProdsWrap"><div class="loading-state">Loading…</div></div>
       </div>
     </div>
 
@@ -898,7 +898,7 @@ function goto(el){
 function toggleSidebar(){document.getElementById("sidebar").classList.toggle("mob-open")}
 
 // ── NAVIGATION ───────────────────────────────────────────
-const PAGES={dashboard:"Dashboard",orders:"Orders",products:"Products",categories:"Categories",clients:"Clients",reports:"Reports",inventory:"Inventory",reviews:"Reviews","black-november":"Black November",feedback:"Feedback",analytics:"Analytics",messages:"Messages",settings:"Settings"};
+const PAGES={dashboard:"Dashboard",orders:"Orders",products:"Products",categories:"Categories",clients:"Clients",reports:"Reports",inventory:"Inventory",reviews:"Reviews",christmas:"Christmas",feedback:"Feedback",analytics:"Analytics",messages:"Messages",settings:"Settings"};
 function goto(el){
   document.querySelectorAll(".sb-item").forEach(i=>i.classList.remove("active"));
   el.classList.add("active");
@@ -914,7 +914,7 @@ function goto(el){
   if(p==="reports")loadReports();
   if(p==="inventory")loadInventory();
   if(p==="reviews")loadReviews();
-  if(p==="black-november")loadBlackNovember();
+  if(p==="christmas")loadChristmas();
   if(p==="feedback")loadFeedback();
   if(p==="analytics")loadAnalytics();
   if(p==="messages")loadMessages();
@@ -2391,40 +2391,40 @@ function exportReportsPDF(){
   dlPDF(doc,`ProTech_Reports_${new Date().toISOString().slice(0,10)}.pdf`);
 }
 
-// ── BLACK NOVEMBER ───────────────────────────────────────────────
-let _bnCfg = null;
-let _bnAllProds = [];
+// ── CHRISTMAS ───────────────────────────────────────────────────
+let _xmasCfg = null;
+let _xmasAllProds = [];
 let _feedbackFilter = 'all';
 let _allFeedback = [];
 
-async function loadBlackNovember() {
-  const wrap = document.getElementById('bnProdsWrap');
+async function loadChristmas() {
+  const wrap = document.getElementById('xmasProdsWrap');
   wrap.innerHTML = '<div class="loading-state">Loading…</div>';
   try {
     const [cfg, prods] = await Promise.all([
-      sb('/rest/v1/pt_black_november_config?id=eq.1&select=*'),
-      sb('/rest/v1/pt_products?select=id,name,price,image_url,is_black_november,black_november_price&order=name.asc')
+      sb('/rest/v1/pt_christmas_config?id=eq.1&select=*'),
+      sb('/rest/v1/pt_products?select=id,name,price,image_url,is_christmas,christmas_price&order=name.asc')
     ]);
-    _bnCfg = cfg && cfg.length ? cfg[0] : { id:1, is_active:false, start_date:null, end_date:null };
-    _bnAllProds = prods || [];
+    _xmasCfg = cfg && cfg.length ? cfg[0] : { id:1, is_active:false, start_date:null, end_date:null };
+    _xmasAllProds = prods || [];
 
-    const tog = document.getElementById('bnActiveToggle');
-    tog.textContent = _bnCfg.is_active ? 'Active' : 'Inactive';
-    tog.className = 'toggle ' + (_bnCfg.is_active ? 'on' : 'off');
+    const tog = document.getElementById('xmasActiveToggle');
+    tog.textContent = _xmasCfg.is_active ? 'Active' : 'Inactive';
+    tog.className = 'toggle ' + (_xmasCfg.is_active ? 'on' : 'off');
 
     const toLocal = iso => iso ? iso.replace('Z','').slice(0,16) : '';
-    document.getElementById('bnStartDate').value = toLocal(_bnCfg.start_date);
-    document.getElementById('bnEndDate').value = toLocal(_bnCfg.end_date);
+    document.getElementById('xmasStartDate').value = toLocal(_xmasCfg.start_date);
+    document.getElementById('xmasEndDate').value = toLocal(_xmasCfg.end_date);
 
-    renderBnProds();
+    renderXmasProds();
   } catch(e) { wrap.innerHTML = `<div class="empty-state">Error: ${e.message}</div>`; }
 }
 
-function renderBnProds() {
-  const wrap = document.getElementById('bnProdsWrap');
-  const bnItems = _bnAllProds.filter(p => p.is_black_november);
-  const others = _bnAllProds.filter(p => !p.is_black_november);
-  document.getElementById('bnCount').textContent = bnItems.length + ' items';
+function renderXmasProds() {
+  const wrap = document.getElementById('xmasProdsWrap');
+  const xmasItems = _xmasAllProds.filter(p => p.is_christmas);
+  const others = _xmasAllProds.filter(p => !p.is_christmas);
+  document.getElementById('xmasCount').textContent = xmasItems.length + ' items';
 
   const row = p => `<tr>
     <td><div style="display:flex;align-items:center;gap:10px">
@@ -2433,70 +2433,70 @@ function renderBnProds() {
     </div></td>
     <td>$${p.price ? Number(p.price).toFixed(2) : '—'}</td>
     <td>
-      ${p.is_black_november
+      ${p.is_christmas
         ? `<div style="display:flex;align-items:center;gap:6px">
             <span style="color:#059669;font-weight:600">$</span>
-            <input type="number" step="0.01" min="0" value="${p.black_november_price||''}" id="bnp_${p.id}" style="width:90px;padding:.35rem .5rem;border:1px solid var(--border);border-radius:6px;font-size:.88rem" placeholder="Sale price">
-            <button class="btn btn-primary btn-sm" style="padding:.3rem .7rem" onclick="saveBnPrice(${p.id})">Save</button>
+            <input type="number" step="0.01" min="0" value="${p.christmas_price||''}" id="xmasp_${p.id}" style="width:90px;padding:.35rem .5rem;border:1px solid var(--border);border-radius:6px;font-size:.88rem" placeholder="Sale price">
+            <button class="btn btn-primary btn-sm" style="padding:.3rem .7rem" onclick="saveXmasPrice(${p.id})">Save</button>
           </div>`
         : `<span style="color:var(--text-muted);font-size:.82rem">—</span>`}
     </td>
     <td>
-      <label class="toggle ${p.is_black_november?'on':'off'}" id="bntog_${p.id}" onclick="toggleBnProduct(${p.id})" style="cursor:pointer">${p.is_black_november?'In BN':'Add'}</label>
+      <label class="toggle ${p.is_christmas?'on':'off'}" id="xmastog_${p.id}" onclick="toggleXmasProduct(${p.id})" style="cursor:pointer">${p.is_christmas?'In Xmas':'Add'}</label>
     </td>
   </tr>`;
 
-  wrap.innerHTML = `<table class="tbl"><thead><tr><th>Product</th><th>Original Price</th><th>BN Price</th><th>Status</th></tr></thead>
+  wrap.innerHTML = `<table class="tbl"><thead><tr><th>Product</th><th>Original Price</th><th>Christmas Price</th><th>Status</th></tr></thead>
     <tbody>
-      ${bnItems.length ? bnItems.map(row).join('') : ''}
+      ${xmasItems.length ? xmasItems.map(row).join('') : ''}
       ${others.map(row).join('')}
     </tbody></table>`;
 }
 
-function toggleBnActive() {
-  if (!_bnCfg) return;
-  _bnCfg.is_active = !_bnCfg.is_active;
-  const tog = document.getElementById('bnActiveToggle');
-  tog.textContent = _bnCfg.is_active ? 'Active' : 'Inactive';
-  tog.className = 'toggle ' + (_bnCfg.is_active ? 'on' : 'off');
+function toggleXmasActive() {
+  if (!_xmasCfg) return;
+  _xmasCfg.is_active = !_xmasCfg.is_active;
+  const tog = document.getElementById('xmasActiveToggle');
+  tog.textContent = _xmasCfg.is_active ? 'Active' : 'Inactive';
+  tog.className = 'toggle ' + (_xmasCfg.is_active ? 'on' : 'off');
 }
 
-async function saveBnConfig() {
-  const start = document.getElementById('bnStartDate').value;
-  const end = document.getElementById('bnEndDate').value;
+async function saveXmasConfig() {
+  const start = document.getElementById('xmasStartDate').value;
+  const end = document.getElementById('xmasEndDate').value;
   try {
-    await sb('/rest/v1/pt_black_november_config?id=eq.1', {
+    await sb('/rest/v1/pt_christmas_config?id=eq.1', {
       method:'PATCH',
       headers:{'Content-Type':'application/json','Prefer':'return=minimal'},
       body: JSON.stringify({
-        is_active: _bnCfg.is_active,
+        is_active: _xmasCfg.is_active,
         start_date: start ? new Date(start).toISOString() : null,
         end_date: end ? new Date(end).toISOString() : null,
         updated_at: new Date().toISOString()
       })
     });
-    showToast('Config saved','Black November settings updated',null,'✅');
+    showToast('Config saved','Christmas settings updated',null,'✅');
   } catch(e) { showToast('Error','Could not save config: '+e.message,null,'❌'); }
 }
 
-async function toggleBnProduct(id) {
-  const prod = _bnAllProds.find(p=>p.id===id);
+async function toggleXmasProduct(id) {
+  const prod = _xmasAllProds.find(p=>p.id===id);
   if (!prod) return;
-  const newVal = !prod.is_black_november;
+  const newVal = !prod.is_christmas;
   try {
     await sb('/rest/v1/pt_products?id=eq.'+id, {
       method:'PATCH',
       headers:{'Content-Type':'application/json','Prefer':'return=minimal'},
-      body: JSON.stringify({ is_black_november: newVal })
+      body: JSON.stringify({ is_christmas: newVal })
     });
-    prod.is_black_november = newVal;
-    renderBnProds();
-    showToast(newVal?'Added to BN':'Removed from BN', prod.name, null, newVal?'⭐':'🗑️');
+    prod.is_christmas = newVal;
+    renderXmasProds();
+    showToast(newVal?'Added to Christmas':'Removed from Christmas', prod.name, null, newVal?'🎄':'🗑️');
   } catch(e) { showToast('Error','Could not update product',null,'❌'); }
 }
 
-async function saveBnPrice(id) {
-  const inp = document.getElementById('bnp_'+id);
+async function saveXmasPrice(id) {
+  const inp = document.getElementById('xmasp_'+id);
   if (!inp) return;
   const price = parseFloat(inp.value);
   if (isNaN(price) || price < 0) { showToast('Invalid price','Enter a valid sale price',null,'⚠️'); return; }
@@ -2504,11 +2504,11 @@ async function saveBnPrice(id) {
     await sb('/rest/v1/pt_products?id=eq.'+id, {
       method:'PATCH',
       headers:{'Content-Type':'application/json','Prefer':'return=minimal'},
-      body: JSON.stringify({ black_november_price: price })
+      body: JSON.stringify({ christmas_price: price })
     });
-    const prod = _bnAllProds.find(p=>p.id===id);
-    if (prod) prod.black_november_price = price;
-    showToast('Price saved','Black November price updated',null,'✅');
+    const prod = _xmasAllProds.find(p=>p.id===id);
+    if (prod) prod.christmas_price = price;
+    showToast('Price saved','Christmas price updated',null,'✅');
   } catch(e) { showToast('Error','Could not save price',null,'❌'); }
 }
 
