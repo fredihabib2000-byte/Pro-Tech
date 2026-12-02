@@ -1304,7 +1304,7 @@ function renderProductsTable(prods){
         </div>
         <span class="badge ${stockCls}" style="margin-top:4px;display:inline-flex">${stockLabel}</span>
       </td>
-      <td><span class="badge ${p.is_active!==false?"active":"inactive"}">${p.is_active!==false?"Active":"Inactive"}</span></td>
+      <td><span class="badge ${p.is_active!==false?"active":"inactive"}" style="cursor:pointer;user-select:none" title="Click to toggle" onclick="toggleProductStatus(${p.id},${p.is_active!==false})">${p.is_active!==false?"Active":"Inactive"}</span></td>
       <td>
         <button class="btn btn-ghost btn-sm" onclick='openProdModal(${JSON.stringify(p)})'>Edit</button>
         <button class="btn btn-danger btn-sm" style="margin-left:4px" onclick="deleteProduct(${p.id},'${(p.name||"").replace(/'/g,"\\'")}')">Del</button>
@@ -1312,6 +1312,22 @@ function renderProductsTable(prods){
     </tr>`;
   }).join("");
   document.getElementById("productsWrap").innerHTML=`<table><thead><tr><th style="width:36px"><input type="checkbox" id="selAllChk" onchange="(e=>{document.querySelectorAll('.prod-check').forEach(c=>c.checked=e.target.checked);updateSelCount()})(event)" style="width:16px;height:16px;cursor:pointer;accent-color:var(--accent)"></th><th></th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+async function toggleProductStatus(id, currentlyActive){
+  const newVal=!currentlyActive;
+  // optimistic update in local array
+  const p=allProducts.find(x=>x.id===id);
+  if(p)p.is_active=newVal;
+  renderProductsTable(allProducts);
+  try{
+    await sb(`/rest/v1/pt_products?id=eq.${id}`,{method:"PATCH",body:JSON.stringify({is_active:newVal,updated_at:new Date().toISOString()})});
+  }catch(e){
+    // revert on failure
+    if(p)p.is_active=currentlyActive;
+    renderProductsTable(allProducts);
+    alert("Failed to update status: "+e.message);
+  }
 }
 
 async function deleteSelectedProducts(){
