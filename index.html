@@ -2720,6 +2720,10 @@ body.mn-open #waBtn, body.mn-open .feed-fab { display: none !important; }
 .xmas-card:hover .xmas-card-img img{transform:scale(1.08)}
 .xmas-disc-badge{position:absolute;top:10px;left:10px;background:linear-gradient(135deg,#dc2626,#991b1b);color:#fff;font-size:.65rem;font-weight:900;padding:5px 10px;border-radius:8px;box-shadow:0 2px 12px rgba(220,38,38,.5);letter-spacing:.04em;z-index:1}
 .xmas-ribbon{position:absolute;top:10px;right:10px;font-size:1.2rem;line-height:1;filter:drop-shadow(0 1px 4px rgba(0,0,0,.5))}
+.xmas-wish-btn{position:absolute;top:10px;left:10px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.55);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2;transition:background .2s,transform .2s;backdrop-filter:blur(4px)}
+.xmas-wish-btn svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:2;transition:fill .2s,stroke .2s}
+.xmas-wish-btn.on svg{fill:#ef4444;stroke:#ef4444}
+.xmas-wish-btn:hover{background:rgba(0,0,0,.75);transform:scale(1.1)}
 .xmas-card-body{padding:14px 15px 16px}
 .xmas-card-name{font-size:.87rem;font-weight:700;color:#fef2f2;margin-bottom:6px;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .xmas-card-desc{font-size:.71rem;color:#9ca3af;margin-bottom:11px;line-height:1.5;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
@@ -5685,7 +5689,7 @@ async function loadChristmas() {
     const end = c.end_date ? new Date(c.end_date) : null;
     if (end && end < new Date()) return;
 
-    const prods = await sbFetch('/rest/v1/pt_products?is_christmas=eq.true&select=id,name,description,price,image_url,christmas_price&order=name.asc');
+    const prods = await sbFetch('/rest/v1/pt_products?is_christmas=eq.true&is_active=eq.true&select=id,name,description,price,old_price,image_url,christmas_price&order=name.asc');
     if (!prods || !prods.length) return;
 
     document.getElementById('christmas').style.display = '';
@@ -5704,6 +5708,7 @@ function renderXmasGrid(prods) {
       : `<div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:3rem;opacity:.2">🎄</div>`;
     const xPrice = p.christmas_price;
     const orig = p.price;
+    const displayPrice = xPrice || orig || 0;
     const disc = (xPrice && orig && orig > xPrice) ? Math.round(100 - (xPrice / orig) * 100) : null;
     const priceHtml = xPrice
       ? `<span class="xmas-price-new">$${Number(xPrice).toFixed(2)}</span>${(orig && orig > xPrice) ? `<span class="xmas-price-old">$${Number(orig).toFixed(2)}</span>` : ''}`
@@ -5711,33 +5716,54 @@ function renderXmasGrid(prods) {
         ? `<span class="xmas-price-new">$${Number(orig).toFixed(2)}</span>`
         : `<span class="xmas-price-contact">Contact for Price</span>`;
     const orn = ornaments[i % ornaments.length];
-    return `<div class="xmas-card" onclick="xmasEnquire(${p.id},'${esc(p.name).replace(/'/g,"\\'")}')">
+    const wished = typeof isWished === 'function' && isWished(p.id);
+    return `<div class="xmas-card" onclick="openProductDetailXmas(${p.id},${displayPrice})">
       <div class="xmas-card-img">
         ${img}
         ${disc ? `<div class="xmas-disc-badge">-${disc}%</div>` : ''}
         <div class="xmas-ribbon">${orn}</div>
+        <button class="xmas-wish-btn${wished?' on':''}" data-xwish="${p.id}" aria-label="Save to wishlist" onclick="event.stopPropagation();toggleWish(${p.id});this.classList.toggle('on')"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.6-9.5 9-9.5 9z"/></svg></button>
       </div>
       <div class="xmas-card-body">
         <p class="xmas-card-name">${esc(p.name)}</p>
         ${p.description ? `<p class="xmas-card-desc">${esc(p.description)}</p>` : ''}
         <div class="xmas-price-row">${priceHtml}</div>
-        <button class="xmas-add-btn">🎁 &nbsp;Enquire Now</button>
+        <button class="xmas-add-btn" id="xmas-addbtn-${p.id}" onclick="event.stopPropagation();addToCartXmas(${p.id},${displayPrice})">🛒 &nbsp;Add to Cart</button>
       </div>
     </div>`;
   }).join('');
 }
 
-function xmasEnquire(id, name) {
-  const waEl = document.getElementById('trustWaChat');
-  const waHref = waEl ? waEl.href : null;
-  let waNum = '';
-  if (waHref && waHref.includes('wa.me')) {
-    const match = waHref.match(/wa\.me\/([0-9]+)/);
-    if (match) waNum = match[1];
+function openProductDetailXmas(id, xmasPrice) {
+  _bnPriceOverride = xmasPrice;
+  openProductDetail(id);
+  setTimeout(() => {
+    const priceEl = document.getElementById('pmPriceNum');
+    const oldEl = document.getElementById('pmPriceOld');
+    if (priceEl && xmasPrice) priceEl.textContent = `$${Number(xmasPrice).toFixed(2)}`;
+    const p = PRODUCTS.find(x => x.id === id);
+    if (p && oldEl && p.price && p.price > xmasPrice) {
+      oldEl.textContent = `$${Number(p.price).toFixed(2)}`;
+      oldEl.style.display = '';
+    }
+  }, 50);
+}
+
+function addToCartXmas(id, xmasPrice) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return;
+  const existing = cart.find(x => x.id === id);
+  if (existing) { existing.qty++; }
+  else { cart.push({ ...p, price: xmasPrice, qty: 1 }); }
+  trackEvent('add_to_cart', { id, name: p.name, price: xmasPrice });
+  updateCart();
+  showToast(p.name + ' added to cart 🎄');
+  const btn = document.getElementById('xmas-addbtn-' + id);
+  if (btn) {
+    btn.textContent = '✓ Added!';
+    btn.style.background = '#22c55e';
+    setTimeout(() => { btn.textContent = '🛒 Add to Cart'; btn.style.background = ''; }, 1500);
   }
-  const msg = encodeURIComponent(`Hello! I'm interested in the ${name} from your Christmas Specials 🎄 Could you please share more details and pricing?`);
-  const url = waNum ? `https://wa.me/${waNum}?text=${msg}` : `https://wa.me/?text=${msg}`;
-  window.open(url, '_blank');
 }
 
 function startXmasCountdown(endDate) {
