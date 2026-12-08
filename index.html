@@ -2633,7 +2633,7 @@ body.mn-open #waBtn, body.mn-open .feed-fab { display: none !important; }
 
 
 /* ── Christmas section ───────────────────────────────────── */
-.xmas-section{padding-block:0;position:relative;overflow:hidden;background:radial-gradient(ellipse 120% 80% at 50% 0%,#0e2a0e 0%,#061206 40%,#100303 70%,#060606 100%);border-top:2px solid #1f3a1f;border-bottom:2px solid #1f1010}
+.xmas-section{padding-block:0;position:relative;overflow:hidden;background:radial-gradient(ellipse 130% 90% at 50% 0%,#2d0a0a 0%,#1a0404 35%,#100202 65%,#060606 100%);border-top:2px solid #5c1313;border-bottom:2px solid #3a0d0d}
 
 /* ── Snowflakes ── */
 .xmas-flakes{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
@@ -2676,8 +2676,8 @@ body.mn-open #waBtn, body.mn-open .feed-fab { display: none !important; }
 
 /* ── Header ── */
 .xmas-header{text-align:center;margin-bottom:48px}
-.xmas-badge{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,rgba(220,38,38,.2),rgba(185,28,28,.1));border:1px solid rgba(239,68,68,.5);color:#fca5a5;font-size:.68rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:7px 18px;border-radius:99px;margin-bottom:20px;box-shadow:0 0 20px rgba(220,38,38,.15)}
-.xmas-title{font-family:var(--display);font-size:clamp(2.4rem,6vw,4rem);font-weight:900;line-height:1.05;margin-bottom:12px;background:linear-gradient(135deg,#fff 0%,#f4c842 40%,#fff 60%,#4ade80 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 2px 24px rgba(244,200,66,.3))}
+.xmas-badge{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,rgba(220,38,38,.35),rgba(153,27,27,.25));border:1px solid rgba(239,68,68,.7);color:#fecaca;font-size:.68rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:7px 18px;border-radius:99px;margin-bottom:20px;box-shadow:0 0 28px rgba(220,38,38,.4),0 0 60px rgba(220,38,38,.15)}
+.xmas-title{font-family:var(--display);font-size:clamp(2.4rem,6vw,4rem);font-weight:900;line-height:1.05;margin-bottom:12px;background:linear-gradient(135deg,#fff 0%,#f4c842 35%,#ff6b6b 65%,#fff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 2px 24px rgba(220,38,38,.4))}
 .xmas-sub{color:#6b8c6b;font-size:.92rem;margin-bottom:32px;letter-spacing:.01em}
 
 /* ── Countdown ── */
@@ -2711,9 +2711,9 @@ body.mn-open #waBtn, body.mn-open .feed-fab { display: none !important; }
 @media(max-width:420px){.xmas-grid{grid-template-columns:1fr;gap:10px}}
 
 /* ── Card ── */
-.xmas-card{background:linear-gradient(160deg,#0d1f0d 0%,#0a0a12 60%,#1a0808 100%);border:1px solid rgba(74,222,128,.15);border-radius:18px;overflow:hidden;transition:all .3s cubic-bezier(.4,0,.2,1);position:relative;cursor:pointer}
-.xmas-card::after{content:'';position:absolute;inset:0;border-radius:18px;background:linear-gradient(135deg,rgba(74,222,128,.06) 0%,transparent 40%,rgba(220,38,38,.06) 100%);pointer-events:none;opacity:0;transition:opacity .3s}
-.xmas-card:hover{border-color:rgba(244,200,66,.5);transform:translateY(-8px) scale(1.01);box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 40px rgba(244,200,66,.12),0 0 80px rgba(74,222,128,.06)}
+.xmas-card{background:linear-gradient(160deg,#1a0808 0%,#0f0505 60%,#0d0d0d 100%);border:1px solid rgba(220,38,38,.25);border-radius:18px;overflow:hidden;transition:all .3s cubic-bezier(.4,0,.2,1);position:relative;cursor:pointer}
+.xmas-card::after{content:'';position:absolute;inset:0;border-radius:18px;background:linear-gradient(135deg,rgba(220,38,38,.08) 0%,transparent 40%,rgba(244,200,66,.06) 100%);pointer-events:none;opacity:0;transition:opacity .3s}
+.xmas-card:hover{border-color:rgba(244,200,66,.6);transform:translateY(-8px) scale(1.01);box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 40px rgba(244,200,66,.15),0 0 80px rgba(220,38,38,.1)}
 .xmas-card:hover::after{opacity:1}
 .xmas-card-img{aspect-ratio:4/3;position:relative;overflow:hidden;background:#070f07}
 .xmas-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.4,0,.2,1)}
@@ -2721,12 +2721,12 @@ body.mn-open #waBtn, body.mn-open .feed-fab { display: none !important; }
 .xmas-disc-badge{position:absolute;top:10px;left:10px;background:linear-gradient(135deg,#dc2626,#991b1b);color:#fff;font-size:.65rem;font-weight:900;padding:5px 10px;border-radius:8px;box-shadow:0 2px 12px rgba(220,38,38,.5);letter-spacing:.04em;z-index:1}
 .xmas-ribbon{position:absolute;top:10px;right:10px;font-size:1.2rem;line-height:1;filter:drop-shadow(0 1px 4px rgba(0,0,0,.5))}
 .xmas-card-body{padding:14px 15px 16px}
-.xmas-card-name{font-size:.87rem;font-weight:700;color:#ddeedd;margin-bottom:6px;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.xmas-card-desc{font-size:.71rem;color:#4a704a;margin-bottom:11px;line-height:1.5;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.xmas-card-name{font-size:.87rem;font-weight:700;color:#fef2f2;margin-bottom:6px;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.xmas-card-desc{font-size:.71rem;color:#9ca3af;margin-bottom:11px;line-height:1.5;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .xmas-price-row{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;min-height:28px}
 .xmas-price-new{font-size:1.2rem;font-weight:900;color:#f4c842;text-shadow:0 0 16px rgba(244,200,66,.3)}
-.xmas-price-old{font-size:.8rem;color:#3a5a3a;text-decoration:line-through}
-.xmas-price-contact{font-size:.76rem;font-weight:600;color:#4ade80;background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.2);border-radius:7px;padding:4px 11px;letter-spacing:.02em}
+.xmas-price-old{font-size:.8rem;color:#6b4444;text-decoration:line-through}
+.xmas-price-contact{font-size:.76rem;font-weight:600;color:#fca5a5;background:rgba(220,38,38,.08);border:1px solid rgba(220,38,38,.3);border-radius:7px;padding:4px 11px;letter-spacing:.02em}
 .xmas-add-btn{width:100%;background:linear-gradient(135deg,#b91c1c 0%,#991b1b 100%);color:#fff;border:none;border-radius:10px;padding:11px;font-size:.82rem;font-weight:700;cursor:pointer;transition:all .2s;font-family:inherit;letter-spacing:.03em;position:relative;overflow:hidden}
 .xmas-add-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.1),transparent);opacity:0;transition:opacity .2s}
 .xmas-add-btn:hover{background:linear-gradient(135deg,#dc2626,#b91c1c);box-shadow:0 6px 24px rgba(220,38,38,.45),0 0 40px rgba(220,38,38,.15);transform:translateY(-1px)}
@@ -3073,9 +3073,9 @@ body.mn-open #waBtn, body.mn-open .feed-fab { display: none !important; }
 
       <!-- Header -->
       <div class="xmas-header">
-        <div class="xmas-badge">🎁 &nbsp;Limited Time &nbsp;·&nbsp; Holiday Deals &nbsp;🎁</div>
-        <h2 class="xmas-title">🎄 Christmas Specials 🎄</h2>
-        <p class="xmas-sub">Exclusive holiday prices on top tech — the perfect gift awaits</p>
+        <div class="xmas-badge">🎄 &nbsp;Christmas Season Sale &nbsp;·&nbsp; Limited Time &nbsp;🎄</div>
+        <h2 class="xmas-title">🎁 Christmas Season Sale 🎁</h2>
+        <p class="xmas-sub">Exclusive holiday prices on top tech — the perfect gift awaits 🎅</p>
         <div class="xmas-countdown-wrap">
           <div class="xmas-countdown" id="xmasCountdown">
             <div class="xmas-cd-unit"><span class="xmas-cd-num" id="xmasDays">00</span><span class="xmas-cd-label">Days</span></div>
