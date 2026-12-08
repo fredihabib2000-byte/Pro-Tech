@@ -2631,66 +2631,116 @@ body.mn-open #waBtn, body.mn-open .feed-fab { display: none !important; }
 }
 
 
+
 /* ── Christmas section ───────────────────────────────────── */
-.xmas-section{padding-block:80px;position:relative;overflow:hidden;background:linear-gradient(160deg,#040d04 0%,#0b1a08 30%,#180505 70%,#0b0808 100%);border-top:1px solid #1a2e1a;border-bottom:1px solid #1a2e1a}
-.xmas-snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.xmas-snow span{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:0;animation:xmasSnowfall linear infinite}
-.xmas-snow span:nth-child(1){left:5%;width:4px;height:4px;animation-duration:6s;animation-delay:0s}
-.xmas-snow span:nth-child(2){left:15%;width:6px;height:6px;animation-duration:8s;animation-delay:1s}
-.xmas-snow span:nth-child(3){left:25%;width:3px;height:3px;animation-duration:7s;animation-delay:2s}
-.xmas-snow span:nth-child(4){left:35%;width:5px;height:5px;animation-duration:9s;animation-delay:0.5s}
-.xmas-snow span:nth-child(5){left:45%;width:4px;height:4px;animation-duration:6.5s;animation-delay:3s}
-.xmas-snow span:nth-child(6){left:55%;width:6px;height:6px;animation-duration:8.5s;animation-delay:1.5s}
-.xmas-snow span:nth-child(7){left:65%;width:3px;height:3px;animation-duration:7.5s;animation-delay:4s}
-.xmas-snow span:nth-child(8){left:75%;width:5px;height:5px;animation-duration:6s;animation-delay:2.5s}
-.xmas-snow span:nth-child(9){left:85%;width:4px;height:4px;animation-duration:9s;animation-delay:0s}
-.xmas-snow span:nth-child(10){left:92%;width:3px;height:3px;animation-duration:7s;animation-delay:3.5s}
-.xmas-snow span:nth-child(11){left:10%;width:5px;height:5px;animation-duration:8s;animation-delay:5s}
-.xmas-snow span:nth-child(12){left:30%;width:4px;height:4px;animation-duration:6s;animation-delay:4.5s}
-.xmas-snow span:nth-child(13){left:50%;width:3px;height:3px;animation-duration:9.5s;animation-delay:2s}
-.xmas-snow span:nth-child(14){left:70%;width:6px;height:6px;animation-duration:7s;animation-delay:1s}
-.xmas-snow span:nth-child(15){left:88%;width:4px;height:4px;animation-duration:8s;animation-delay:6s}
-@keyframes xmasSnowfall{0%{transform:translateY(0) rotate(0deg);opacity:.8}100%{transform:translateY(100vh) rotate(360deg);opacity:0}}
-.xmas-header{text-align:center;margin-bottom:48px;position:relative}
-.xmas-label{display:inline-flex;align-items:center;gap:7px;background:rgba(220,38,38,.15);border:1px solid rgba(220,38,38,.4);color:#ef4444;font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:6px 16px;border-radius:99px;margin-bottom:18px}
-.xmas-title{font-family:var(--display);font-size:clamp(2.2rem,5.5vw,3.6rem);font-weight:900;color:#fff;line-height:1.05;margin-bottom:10px;text-shadow:0 2px 32px rgba(220,38,38,.3),0 0 80px rgba(74,222,128,.12)}
-.xmas-title .xmas-gold{color:#f4c842}
-.xmas-sub{color:#6b7c6b;font-size:.9rem;margin-bottom:30px}
-.xmas-countdown{display:inline-flex;gap:0;justify-content:center;margin-bottom:4px;border:1px solid rgba(74,222,128,.2);border-radius:16px;overflow:hidden;box-shadow:0 0 40px rgba(74,222,128,.08),0 0 80px rgba(220,38,38,.06);max-width:100%}
-.xmas-cd-unit{display:flex;flex-direction:column;align-items:center;padding:14px 20px;background:rgba(10,26,10,.8);min-width:72px;border-right:1px solid rgba(74,222,128,.12)}
+.xmas-section{padding-block:0;position:relative;overflow:hidden;background:radial-gradient(ellipse 120% 80% at 50% 0%,#0e2a0e 0%,#061206 40%,#100303 70%,#060606 100%);border-top:2px solid #1f3a1f;border-bottom:2px solid #1f1010}
+
+/* ── Snowflakes ── */
+.xmas-flakes{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.xmas-flake{position:absolute;top:-40px;color:#fff;font-size:1rem;opacity:0;animation:xmasFlakeFall linear infinite;user-select:none}
+.xmas-flake:nth-child(1){left:3%;font-size:.8rem;animation-duration:7s;animation-delay:0s}
+.xmas-flake:nth-child(2){left:10%;font-size:1.2rem;animation-duration:9s;animation-delay:1.5s}
+.xmas-flake:nth-child(3){left:18%;font-size:.7rem;animation-duration:6s;animation-delay:.5s}
+.xmas-flake:nth-child(4){left:26%;font-size:1rem;animation-duration:8s;animation-delay:3s}
+.xmas-flake:nth-child(5){left:33%;font-size:.9rem;animation-duration:7.5s;animation-delay:.8s}
+.xmas-flake:nth-child(6){left:41%;font-size:1.3rem;animation-duration:10s;animation-delay:2s}
+.xmas-flake:nth-child(7){left:50%;font-size:.7rem;animation-duration:6.5s;animation-delay:4s}
+.xmas-flake:nth-child(8){left:58%;font-size:1rem;animation-duration:8.5s;animation-delay:1s}
+.xmas-flake:nth-child(9){left:66%;font-size:.85rem;animation-duration:7s;animation-delay:5s}
+.xmas-flake:nth-child(10){left:74%;font-size:1.1rem;animation-duration:9s;animation-delay:2.5s}
+.xmas-flake:nth-child(11){left:82%;font-size:.75rem;animation-duration:6s;animation-delay:3.5s}
+.xmas-flake:nth-child(12){left:90%;font-size:1rem;animation-duration:8s;animation-delay:.2s}
+.xmas-flake:nth-child(13){left:7%;font-size:1.2rem;animation-duration:9.5s;animation-delay:6s}
+.xmas-flake:nth-child(14){left:45%;font-size:.8rem;animation-duration:7.5s;animation-delay:4.5s}
+.xmas-flake:nth-child(15){left:95%;font-size:.9rem;animation-duration:11s;animation-delay:1.2s}
+@keyframes xmasFlakeFall{
+  0%{transform:translateY(0) translateX(0) rotate(0deg);opacity:.9}
+  25%{transform:translateY(25vh) translateX(20px) rotate(90deg)}
+  50%{transform:translateY(50vh) translateX(-10px) rotate(180deg);opacity:.6}
+  75%{transform:translateY(75vh) translateX(15px) rotate(270deg)}
+  100%{transform:translateY(110vh) translateX(-5px) rotate(360deg);opacity:0}
+}
+
+/* ── Garland top ── */
+.xmas-garland{position:relative;width:100%;height:60px;overflow:visible;flex-shrink:0}
+.xmas-garland-wire{position:absolute;top:0;left:0;right:0;height:100%;overflow:visible}
+.xmas-garland svg{width:100%;height:60px;display:block}
+
+/* ── Stars background ── */
+.xmas-stars{position:absolute;inset:0;pointer-events:none;z-index:0}
+.xmas-star{position:absolute;background:#fff;border-radius:50%;animation:xmasStarTwinkle ease-in-out infinite alternate}
+@keyframes xmasStarTwinkle{0%{opacity:.05;transform:scale(.8)}100%{opacity:.5;transform:scale(1.2)}}
+
+/* ── Main content ── */
+.xmas-inner{position:relative;z-index:1;padding-block:60px 72px}
+
+/* ── Header ── */
+.xmas-header{text-align:center;margin-bottom:48px}
+.xmas-badge{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,rgba(220,38,38,.2),rgba(185,28,28,.1));border:1px solid rgba(239,68,68,.5);color:#fca5a5;font-size:.68rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:7px 18px;border-radius:99px;margin-bottom:20px;box-shadow:0 0 20px rgba(220,38,38,.15)}
+.xmas-title{font-family:var(--display);font-size:clamp(2.4rem,6vw,4rem);font-weight:900;line-height:1.05;margin-bottom:12px;background:linear-gradient(135deg,#fff 0%,#f4c842 40%,#fff 60%,#4ade80 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 2px 24px rgba(244,200,66,.3))}
+.xmas-sub{color:#6b8c6b;font-size:.92rem;margin-bottom:32px;letter-spacing:.01em}
+
+/* ── Countdown ── */
+.xmas-countdown-wrap{display:flex;justify-content:center;margin-bottom:4px}
+.xmas-countdown{display:inline-flex;align-items:stretch;gap:0;border:1px solid rgba(74,222,128,.25);border-radius:18px;overflow:hidden;box-shadow:0 0 50px rgba(74,222,128,.1),inset 0 1px 0 rgba(255,255,255,.05);background:rgba(5,20,8,.7);backdrop-filter:blur(4px)}
+.xmas-cd-unit{display:flex;flex-direction:column;align-items:center;padding:16px 22px;min-width:76px;border-right:1px solid rgba(74,222,128,.1)}
 .xmas-cd-unit:last-child{border-right:none}
-.xmas-cd-sep{font-size:1.4rem;color:#4ade80;font-weight:800;align-self:center;padding:0 2px;background:rgba(10,26,10,.8)}
-.xmas-cd-num{font-family:var(--display);font-size:1.8rem;font-weight:800;color:#f4c842;line-height:1}
-.xmas-cd-label{font-size:.6rem;color:#4a7a4a;text-transform:uppercase;letter-spacing:.1em;margin-top:5px}
-@media(max-width:480px){.xmas-cd-unit{padding:10px 14px;min-width:56px}.xmas-cd-num{font-size:1.5rem}.xmas-cd-sep{font-size:1.1rem}}
-.xmas-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;position:relative}
+.xmas-cd-sep{font-size:1.6rem;color:#4ade80;font-weight:900;align-self:center;padding:0 4px;opacity:.7}
+.xmas-cd-num{font-family:var(--display);font-size:2rem;font-weight:900;color:#f4c842;line-height:1;text-shadow:0 0 20px rgba(244,200,66,.4)}
+.xmas-cd-label{font-size:.58rem;color:#4a7a4a;text-transform:uppercase;letter-spacing:.12em;margin-top:5px}
+@media(max-width:480px){.xmas-cd-unit{padding:10px 14px;min-width:58px}.xmas-cd-num{font-size:1.6rem}.xmas-cd-sep{font-size:1.2rem}}
+
+/* ── String lights decoration ── */
+.xmas-lights-row{display:flex;justify-content:center;align-items:flex-start;gap:0;margin-bottom:40px;position:relative;padding-top:16px;overflow:hidden}
+.xmas-lights-row::before{content:'';position:absolute;top:0;left:5%;right:5%;height:2px;background:linear-gradient(90deg,transparent,#1a3a1a 10%,#1a3a1a 90%,transparent);border-radius:2px}
+.xmas-bulb-wrap{display:flex;flex-direction:column;align-items:center;gap:0}
+.xmas-bulb-wire{width:1px;height:14px;background:#1a3a1a}
+.xmas-bulb{width:14px;height:18px;border-radius:50% 50% 60% 60%;position:relative;animation:xmasBulbGlow 2s ease-in-out infinite alternate}
+.xmas-bulb::before{content:'';position:absolute;top:-4px;left:50%;transform:translateX(-50%);width:6px;height:5px;background:#1a3a1a;border-radius:2px 2px 0 0}
+.xmas-bulb.r{background:#ef4444;box-shadow:0 0 10px #ef4444,0 0 20px rgba(239,68,68,.6);animation-delay:0s}
+.xmas-bulb.g{background:#22c55e;box-shadow:0 0 10px #22c55e,0 0 20px rgba(34,197,94,.6);animation-delay:.4s}
+.xmas-bulb.y{background:#eab308;box-shadow:0 0 10px #eab308,0 0 20px rgba(234,179,8,.6);animation-delay:.8s}
+.xmas-bulb.b{background:#3b82f6;box-shadow:0 0 10px #3b82f6,0 0 20px rgba(59,130,246,.6);animation-delay:1.2s}
+.xmas-bulb.w{background:#e0e7ff;box-shadow:0 0 10px #e0e7ff,0 0 20px rgba(224,231,255,.6);animation-delay:1.6s}
+@keyframes xmasBulbGlow{0%{filter:brightness(.5)}100%{filter:brightness(1.3)}}
+
+/* ── Grid ── */
+.xmas-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 @media(max-width:1100px){.xmas-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:720px){.xmas-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
-.xmas-card{background:linear-gradient(160deg,#0d1a0d,#120808);border:1px solid rgba(74,222,128,.12);border-radius:16px;overflow:hidden;transition:border-color .25s,transform .25s,box-shadow .25s;position:relative}
-.xmas-card::before{content:'';position:absolute;inset:0;border-radius:16px;background:linear-gradient(135deg,rgba(74,222,128,.04) 0%,transparent 50%,rgba(220,38,38,.04) 100%);pointer-events:none}
-.xmas-card:hover{border-color:rgba(244,200,66,.4);transform:translateY(-6px);box-shadow:0 16px 48px rgba(244,200,66,.12),0 4px 16px rgba(74,222,128,.08)}
-.xmas-card-img{aspect-ratio:1;background:#0a150a;position:relative;overflow:hidden}
-.xmas-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
-.xmas-card:hover .xmas-card-img img{transform:scale(1.06)}
+@media(max-width:420px){.xmas-grid{grid-template-columns:1fr;gap:10px}}
+
+/* ── Card ── */
+.xmas-card{background:linear-gradient(160deg,#0d1f0d 0%,#0a0a12 60%,#1a0808 100%);border:1px solid rgba(74,222,128,.15);border-radius:18px;overflow:hidden;transition:all .3s cubic-bezier(.4,0,.2,1);position:relative;cursor:pointer}
+.xmas-card::after{content:'';position:absolute;inset:0;border-radius:18px;background:linear-gradient(135deg,rgba(74,222,128,.06) 0%,transparent 40%,rgba(220,38,38,.06) 100%);pointer-events:none;opacity:0;transition:opacity .3s}
+.xmas-card:hover{border-color:rgba(244,200,66,.5);transform:translateY(-8px) scale(1.01);box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 40px rgba(244,200,66,.12),0 0 80px rgba(74,222,128,.06)}
+.xmas-card:hover::after{opacity:1}
+.xmas-card-img{aspect-ratio:4/3;position:relative;overflow:hidden;background:#070f07}
+.xmas-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.xmas-card:hover .xmas-card-img img{transform:scale(1.08)}
+.xmas-disc-badge{position:absolute;top:10px;left:10px;background:linear-gradient(135deg,#dc2626,#991b1b);color:#fff;font-size:.65rem;font-weight:900;padding:5px 10px;border-radius:8px;box-shadow:0 2px 12px rgba(220,38,38,.5);letter-spacing:.04em;z-index:1}
+.xmas-ribbon{position:absolute;top:10px;right:10px;font-size:1.2rem;line-height:1;filter:drop-shadow(0 1px 4px rgba(0,0,0,.5))}
 .xmas-card-body{padding:14px 15px 16px}
-.xmas-card-name{font-size:.85rem;font-weight:700;color:#e2eae2;margin-bottom:6px;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.xmas-card-specs{font-size:.72rem;color:#5c7c5c;margin-bottom:10px;line-height:1.5;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.xmas-price-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:11px}
-.xmas-price{font-size:1.1rem;font-weight:800;color:#f4c842}
-.xmas-price-contact{font-size:.78rem;font-weight:600;color:#4ade80;background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.2);border-radius:6px;padding:3px 10px}
-.xmas-enquire-btn{width:100%;background:linear-gradient(135deg,#dc2626,#991b1b);color:#fff;border:none;border-radius:9px;padding:10px;font-size:.82rem;font-weight:700;cursor:pointer;transition:all .2s;font-family:inherit;letter-spacing:.02em}
-.xmas-enquire-btn:hover{background:linear-gradient(135deg,#ef4444,#dc2626);box-shadow:0 4px 20px rgba(220,38,38,.4)}
-.xmas-corner-ornament{position:absolute;top:10px;right:10px;font-size:1.1rem;line-height:1;opacity:.7;pointer-events:none}
-.xmas-deco-lights{display:flex;justify-content:center;gap:0;margin-bottom:28px;overflow:hidden;position:relative;height:20px}
-.xmas-deco-lights::before{content:'';position:absolute;top:50%;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(74,222,128,.3) 20%,rgba(74,222,128,.3) 80%,transparent)}
-.xmas-light{width:8px;height:8px;border-radius:50%;margin:0 10px;position:relative;top:6px;animation:xmasLightBlink 2s ease-in-out infinite alternate}
-.xmas-light:nth-child(odd){background:#ef4444;box-shadow:0 0 8px #ef4444,0 0 16px rgba(239,68,68,.5)}
-.xmas-light:nth-child(even){background:#4ade80;box-shadow:0 0 8px #4ade80,0 0 16px rgba(74,222,128,.5);animation-delay:.6s}
-.xmas-light:nth-child(3n){background:#f4c842;box-shadow:0 0 8px #f4c842,0 0 16px rgba(244,200,66,.5);animation-delay:1.2s}
-.xmas-light:nth-child(4n){background:#60a5fa;box-shadow:0 0 8px #60a5fa,0 0 16px rgba(96,165,250,.5);animation-delay:.3s}
-@keyframes xmasLightBlink{0%{opacity:1}100%{opacity:.35}}
-.xmas-price-multi{display:flex;flex-direction:column;gap:1px}
-.xmas-price-multi span{font-size:.78rem;font-weight:700;color:#f4c842}
+.xmas-card-name{font-size:.87rem;font-weight:700;color:#ddeedd;margin-bottom:6px;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.xmas-card-desc{font-size:.71rem;color:#4a704a;margin-bottom:11px;line-height:1.5;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.xmas-price-row{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;min-height:28px}
+.xmas-price-new{font-size:1.2rem;font-weight:900;color:#f4c842;text-shadow:0 0 16px rgba(244,200,66,.3)}
+.xmas-price-old{font-size:.8rem;color:#3a5a3a;text-decoration:line-through}
+.xmas-price-contact{font-size:.76rem;font-weight:600;color:#4ade80;background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.2);border-radius:7px;padding:4px 11px;letter-spacing:.02em}
+.xmas-add-btn{width:100%;background:linear-gradient(135deg,#b91c1c 0%,#991b1b 100%);color:#fff;border:none;border-radius:10px;padding:11px;font-size:.82rem;font-weight:700;cursor:pointer;transition:all .2s;font-family:inherit;letter-spacing:.03em;position:relative;overflow:hidden}
+.xmas-add-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.1),transparent);opacity:0;transition:opacity .2s}
+.xmas-add-btn:hover{background:linear-gradient(135deg,#dc2626,#b91c1c);box-shadow:0 6px 24px rgba(220,38,38,.45),0 0 40px rgba(220,38,38,.15);transform:translateY(-1px)}
+.xmas-add-btn:hover::before{opacity:1}
+.xmas-empty{grid-column:1/-1;text-align:center;padding:3rem;color:#3a5a3a;font-size:.9rem}
+
+/* ── Pine tree corner decos ── */
+.xmas-tree-left,.xmas-tree-right{position:absolute;bottom:0;opacity:.18;pointer-events:none;z-index:0}
+.xmas-tree-left{left:0;transform-origin:bottom left}
+.xmas-tree-right{right:0;transform:scaleX(-1);transform-origin:bottom right}
+
+/* ── Bottom garland ── */
+.xmas-bottom-garland{position:relative;width:100%;height:50px;overflow:visible;flex-shrink:0}
+
 
 /* ── Black November section ──────────────────────────────── */
 .bn-section{padding-block:72px;background:linear-gradient(135deg,#0d0d0d 0%,#1a0a00 50%,#0d0d0d 100%);border-top:1px solid #222;border-bottom:1px solid #222}
@@ -2953,265 +3003,144 @@ body.mn-open #waBtn, body.mn-open .feed-fab { display: none !important; }
 
 <!-- ── CHRISTMAS ───────────────────────────────────────────── -->
 <section class="xmas-section reveal" id="christmas" style="display:none">
-  <div class="xmas-snow" aria-hidden="true">
-    <span></span><span></span><span></span><span></span><span></span>
-    <span></span><span></span><span></span><span></span><span></span>
-    <span></span><span></span><span></span><span></span><span></span>
+
+  <!-- Stars -->
+  <div class="xmas-stars" aria-hidden="true" id="xmasStars"></div>
+
+  <!-- Snowflakes -->
+  <div class="xmas-flakes" aria-hidden="true">
+    <span class="xmas-flake">❄</span><span class="xmas-flake">❅</span><span class="xmas-flake">❆</span>
+    <span class="xmas-flake">❄</span><span class="xmas-flake">❅</span><span class="xmas-flake">❆</span>
+    <span class="xmas-flake">❄</span><span class="xmas-flake">❅</span><span class="xmas-flake">❆</span>
+    <span class="xmas-flake">❄</span><span class="xmas-flake">❅</span><span class="xmas-flake">❆</span>
+    <span class="xmas-flake">❄</span><span class="xmas-flake">❅</span><span class="xmas-flake">❆</span>
   </div>
-  <div class="container">
-    <div class="xmas-header">
-      <div class="xmas-label">🎁 Limited Time · Holiday Deals</div>
-      <h2 class="xmas-title">🎄 Christmas <span class="xmas-gold">Specials</span></h2>
-      <p class="xmas-sub">Exclusive holiday prices on top tech — the perfect gift awaits</p>
-      <div class="xmas-countdown" id="xmasCountdown">
-        <div class="xmas-cd-unit"><span class="xmas-cd-num" id="xmasDays">00</span><span class="xmas-cd-label">Days</span></div>
-        <span class="xmas-cd-sep">:</span>
-        <div class="xmas-cd-unit"><span class="xmas-cd-num" id="xmasHours">00</span><span class="xmas-cd-label">Hrs</span></div>
-        <span class="xmas-cd-sep">:</span>
-        <div class="xmas-cd-unit"><span class="xmas-cd-num" id="xmasMins">00</span><span class="xmas-cd-label">Min</span></div>
-        <span class="xmas-cd-sep">:</span>
-        <div class="xmas-cd-unit"><span class="xmas-cd-num" id="xmasSecs">00</span><span class="xmas-cd-label">Sec</span></div>
-      </div>
-    </div>
-    <div class="xmas-deco-lights" aria-hidden="true">
-      <div class="xmas-light"></div><div class="xmas-light"></div><div class="xmas-light"></div>
-      <div class="xmas-light"></div><div class="xmas-light"></div><div class="xmas-light"></div>
-      <div class="xmas-light"></div><div class="xmas-light"></div><div class="xmas-light"></div>
-      <div class="xmas-light"></div><div class="xmas-light"></div><div class="xmas-light"></div>
-      <div class="xmas-light"></div><div class="xmas-light"></div><div class="xmas-light"></div>
-      <div class="xmas-light"></div><div class="xmas-light"></div><div class="xmas-light"></div>
-    </div>
-    <div class="xmas-grid">
 
-      <!-- 1 · Atlanta TWS Earbuds -->
-      <div class="xmas-card">
-        <div class="xmas-corner-ornament">🎄</div>
-        <div class="xmas-card-img"><img src="assets/christmas/atlanta-earbuds.jpg" alt="Green Lion Atlanta TWS Earbuds" loading="lazy"></div>
-        <div class="xmas-card-body">
-          <p class="xmas-card-name">Green Lion Atlanta TWS Earbuds</p>
-          <p class="xmas-card-specs">BT V6.0 · 10H Battery · Touch Control · Dual Mic</p>
-          <div class="xmas-price-row"><span class="xmas-price-contact">Contact for Price</span></div>
-          <button class="xmas-enquire-btn" onclick="openWhatsApp('Atlanta TWS Earbuds')">🎁 Enquire Now</button>
-        </div>
-      </div>
+  <!-- Top garland -->
+  <div class="xmas-garland" aria-hidden="true">
+    <svg viewBox="0 0 1200 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="glow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <!-- Wire -->
+      <path d="M0,8 Q100,32 200,10 Q300,32 400,10 Q500,32 600,10 Q700,32 800,10 Q900,32 1000,10 Q1100,32 1200,10" stroke="#1f4020" stroke-width="2" fill="none"/>
+      <!-- Ornaments -->
+      <circle cx="100" cy="32" r="10" fill="#ef4444" filter="url(#glow)" opacity=".9"/>
+      <circle cx="200" cy="10" r="8" fill="#22c55e" filter="url(#glow)" opacity=".9"/>
+      <circle cx="300" cy="32" r="10" fill="#eab308" filter="url(#glow)" opacity=".9"/>
+      <circle cx="400" cy="10" r="8" fill="#3b82f6" filter="url(#glow)" opacity=".9"/>
+      <circle cx="500" cy="32" r="10" fill="#ef4444" filter="url(#glow)" opacity=".9"/>
+      <circle cx="600" cy="10" r="8" fill="#e0e7ff" filter="url(#glow)" opacity=".9"/>
+      <circle cx="700" cy="32" r="10" fill="#22c55e" filter="url(#glow)" opacity=".9"/>
+      <circle cx="800" cy="10" r="8" fill="#eab308" filter="url(#glow)" opacity=".9"/>
+      <circle cx="900" cy="32" r="10" fill="#ef4444" filter="url(#glow)" opacity=".9"/>
+      <circle cx="1000" cy="10" r="8" fill="#3b82f6" filter="url(#glow)" opacity=".9"/>
+      <circle cx="1100" cy="32" r="10" fill="#22c55e" filter="url(#glow)" opacity=".9"/>
+      <!-- Shine dots -->
+      <circle cx="100" cy="29" r="2.5" fill="#fff" opacity=".6"/>
+      <circle cx="300" cy="29" r="2.5" fill="#fff" opacity=".6"/>
+      <circle cx="500" cy="29" r="2.5" fill="#fff" opacity=".6"/>
+      <circle cx="700" cy="29" r="2.5" fill="#fff" opacity=".6"/>
+      <circle cx="900" cy="29" r="2.5" fill="#fff" opacity=".6"/>
+      <circle cx="1100" cy="29" r="2.5" fill="#fff" opacity=".6"/>
+    </svg>
+  </div>
 
-      <!-- 2 · Cairo 2 Earbuds -->
-      <div class="xmas-card">
-        <div class="xmas-corner-ornament">❄️</div>
-        <div class="xmas-card-img"><img src="assets/christmas/cairo2-earbuds.jpg" alt="Green Lion Cairo 2 Wireless Earbuds" loading="lazy"></div>
-        <div class="xmas-card-body">
-          <p class="xmas-card-name">Green Lion Cairo 2 Wireless Earbuds</p>
-          <p class="xmas-card-specs">BT V6.0 · 7H Battery · 13mm Driver · Dual Mic</p>
-          <div class="xmas-price-row"><span class="xmas-price-contact">Contact for Price</span></div>
-          <button class="xmas-enquire-btn" onclick="openWhatsApp('Cairo 2 Wireless Earbuds')">🎁 Enquire Now</button>
-        </div>
-      </div>
+  <!-- Pine trees (corner decorations) -->
+  <svg class="xmas-tree-left" width="180" height="320" viewBox="0 0 180 320" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <polygon points="90,0 150,80 120,80 170,160 130,160 180,260 0,260 50,160 10,160 60,80 30,80" fill="#1a4a1a"/>
+    <rect x="75" y="260" width="30" height="60" fill="#5c3a1a"/>
+    <circle cx="90" cy="0" r="8" fill="#f4c842" opacity=".8"/>
+    <circle cx="50" cy="100" r="5" fill="#ef4444" opacity=".7"/>
+    <circle cx="130" cy="120" r="4" fill="#eab308" opacity=".7"/>
+    <circle cx="70" cy="180" r="5" fill="#3b82f6" opacity=".7"/>
+    <circle cx="140" cy="200" r="4" fill="#ef4444" opacity=".7"/>
+    <circle cx="30" cy="220" r="5" fill="#22c55e" opacity=".7"/>
+  </svg>
+  <svg class="xmas-tree-right" width="180" height="320" viewBox="0 0 180 320" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <polygon points="90,0 150,80 120,80 170,160 130,160 180,260 0,260 50,160 10,160 60,80 30,80" fill="#1a4a1a"/>
+    <rect x="75" y="260" width="30" height="60" fill="#5c3a1a"/>
+    <circle cx="90" cy="0" r="8" fill="#f4c842" opacity=".8"/>
+    <circle cx="130" cy="100" r="5" fill="#22c55e" opacity=".7"/>
+    <circle cx="50" cy="120" r="4" fill="#ef4444" opacity=".7"/>
+    <circle cx="110" cy="180" r="5" fill="#eab308" opacity=".7"/>
+    <circle cx="40" cy="200" r="4" fill="#3b82f6" opacity=".7"/>
+    <circle cx="150" cy="220" r="5" fill="#ef4444" opacity=".7"/>
+  </svg>
 
-      <!-- 3 · Sunstone Headphone -->
-      <div class="xmas-card">
-        <div class="xmas-corner-ornament">🎄</div>
-        <div class="xmas-card-img"><img src="assets/christmas/sunstone-headphone.jpg" alt="Green Lion Sunstone Headphone" loading="lazy"></div>
-        <div class="xmas-card-body">
-          <p class="xmas-card-name">Green Lion Sunstone Headphone</p>
-          <p class="xmas-card-specs">BT V5.3 · 36H Battery · 40mm Driver · Padded Earcups</p>
-          <div class="xmas-price-row"><span class="xmas-price-contact">Contact for Price</span></div>
-          <button class="xmas-enquire-btn" onclick="openWhatsApp('Sunstone Headphone')">🎁 Enquire Now</button>
-        </div>
-      </div>
+  <div class="xmas-inner">
+    <div class="container">
 
-      <!-- 4 · Echomax Headphone -->
-      <div class="xmas-card">
-        <div class="xmas-corner-ornament">⭐</div>
-        <div class="xmas-card-img"><img src="assets/christmas/echomax-headphone.jpg" alt="Green Lion Echomax Headphone" loading="lazy"></div>
-        <div class="xmas-card-body">
-          <p class="xmas-card-name">Green Lion Echomax Headphone</p>
-          <p class="xmas-card-specs">BT V5.4 · 48H Battery · Built-in Mic · Premium Sound</p>
-          <div class="xmas-price-row"><span class="xmas-price-contact">Contact for Price</span></div>
-          <button class="xmas-enquire-btn" onclick="openWhatsApp('Echomax Headphone')">🎁 Enquire Now</button>
-        </div>
-      </div>
-
-      <!-- 5 · Gravix Smart Watch -->
-      <div class="xmas-card">
-        <div class="xmas-corner-ornament">🎄</div>
-        <div class="xmas-card-img"><img src="assets/christmas/gravix-watch.jpg" alt="Green Lion Gravix Smart Watch" loading="lazy"></div>
-        <div class="xmas-card-body">
-          <p class="xmas-card-name">Green Lion Gravix Smart Watch</p>
-          <p class="xmas-card-specs">BT Calling · 2.01" Display · 5-Day Battery · Flashlight</p>
-          <div class="xmas-price-row"><span class="xmas-price-contact">Contact for Price</span></div>
-          <button class="xmas-enquire-btn" onclick="openWhatsApp('Gravix Smart Watch')">🎁 Enquire Now</button>
-        </div>
-      </div>
-
-      <!-- 6 · Ultra Lite Watch -->
-      <div class="xmas-card">
-        <div class="xmas-corner-ornament">❄️</div>
-        <div class="xmas-card-img"><img src="assets/christmas/ultra-lite-watch.jpg" alt="Green Lion Ultra Lite 49mm Smart Watch" loading="lazy"></div>
-        <div class="xmas-card-body">
-          <p class="xmas-card-name">Green Lion Ultra Lite 49mm Smart Watch</p>
-          <p class="xmas-card-specs">BT V5.4 · IP6S · 2.01" TFT Display · 5-Day Battery</p>
-          <div class="xmas-price-row"><span class="xmas-price-contact">Contact for Price</span></div>
-          <button class="xmas-enquire-btn" onclick="openWhatsApp('Ultra Lite 49mm Smart Watch')">🎁 Enquire Now</button>
-        </div>
-      </div>
-
-      <!-- 7 · Hoco DES60 Headset -->
-      <div class="xmas-card">
-        <div class="xmas-corner-ornament">🎄</div>
-        <div class="xmas-card-img"><img src="assets/christmas/hoco-des60.jpg" alt="Hoco DES60 Bluetooth Headset" loading="lazy"></div>
-        <div class="xmas-card-body">
-          <p class="xmas-card-name">Hoco DES60 BT Headset</p>
-          <p class="xmas-card-specs">BT 5.4 · 19H Music · 16H Calls · ENC Noise Reduction · LED Display</p>
-          <div class="xmas-price-row"><span class="xmas-price-contact">Contact for Price</span></div>
-          <button class="xmas-enquire-btn" onclick="openWhatsApp('Hoco DES60 Bluetooth Headset')">🎁 Enquire Now</button>
-        </div>
-      </div>
-
-      <!-- 8 · Pristone Speakers -->
-      <div class="xmas-card">
-        <div class="xmas-corner-ornament">⭐</div>
-        <div class="xmas-card-img"><img src="assets/christmas/pristone-speakers.jpg" alt="Green Lion Pristone Speakers" loading="lazy"></div>
-        <div class="xmas-card-body">
-          <p class="xmas-card-name">Green Lion Pristone / Pristone Pro Speaker</p>
-          <p class="xmas-card-specs">IPX6 · RGB Lights · 7H Battery · BT 5.2 · 10m Range</p>
-          <div class="xmas-price-row">
-            <div class="xmas-price-multi">
-              <span>Pristone Pro — $19</span>
-              <span>Pristone — $13</span>
-            </div>
+      <!-- Header -->
+      <div class="xmas-header">
+        <div class="xmas-badge">🎁 &nbsp;Limited Time &nbsp;·&nbsp; Holiday Deals &nbsp;🎁</div>
+        <h2 class="xmas-title">🎄 Christmas Specials 🎄</h2>
+        <p class="xmas-sub">Exclusive holiday prices on top tech — the perfect gift awaits</p>
+        <div class="xmas-countdown-wrap">
+          <div class="xmas-countdown" id="xmasCountdown">
+            <div class="xmas-cd-unit"><span class="xmas-cd-num" id="xmasDays">00</span><span class="xmas-cd-label">Days</span></div>
+            <span class="xmas-cd-sep">:</span>
+            <div class="xmas-cd-unit"><span class="xmas-cd-num" id="xmasHours">00</span><span class="xmas-cd-label">Hrs</span></div>
+            <span class="xmas-cd-sep">:</span>
+            <div class="xmas-cd-unit"><span class="xmas-cd-num" id="xmasMins">00</span><span class="xmas-cd-label">Min</span></div>
+            <span class="xmas-cd-sep">:</span>
+            <div class="xmas-cd-unit"><span class="xmas-cd-num" id="xmasSecs">00</span><span class="xmas-cd-label">Sec</span></div>
           </div>
-          <button class="xmas-enquire-btn" onclick="openWhatsApp('Pristone / Pristone Pro Speaker')">🎁 Enquire Now</button>
         </div>
       </div>
 
-      <!-- 9 · Thunder 3D Speaker -->
-      <div class="xmas-card">
-        <div class="xmas-corner-ornament">🎄</div>
-        <div class="xmas-card-img"><img src="assets/christmas/thunder3d-speaker.jpg" alt="Green Lion Thunder 3D Portable Speaker" loading="lazy"></div>
-        <div class="xmas-card-body">
-          <p class="xmas-card-name">Green Lion Thunder 3D Portable Speaker</p>
-          <p class="xmas-card-specs">RGB Lights · Bluetooth · 5H Playtime · TF / AUX / USB</p>
-          <div class="xmas-price-row"><span class="xmas-price-contact">Contact for Price</span></div>
-          <button class="xmas-enquire-btn" onclick="openWhatsApp('Thunder 3D Portable Speaker')">🎁 Enquire Now</button>
-        </div>
+      <!-- String lights -->
+      <div class="xmas-lights-row" aria-hidden="true">
+        <div class="xmas-bulb-wrap"><div class="xmas-bulb-wire"></div><div class="xmas-bulb r"></div></div>
+        <div class="xmas-bulb-wrap"><div class="xmas-bulb-wire"></div><div class="xmas-bulb g"></div></div>
+        <div class="xmas-bulb-wrap"><div class="xmas-bulb-wire"></div><div class="xmas-bulb y"></div></div>
+        <div class="xmas-bulb-wrap"><div class="xmas-bulb-wire"></div><div class="xmas-bulb b"></div></div>
+        <div class="xmas-bulb-wrap"><div class="xmas-bulb-wire"></div><div class="xmas-bulb w"></div></div>
+        <div class="xmas-bulb-wrap"><div class="xmas-bulb-wire"></div><div class="xmas-bulb r"></div></div>
+        <div class="xmas-bulb-wrap"><div class="xmas-bulb-wire"></div><div class="xmas-bulb g"></div></div>
+        <div class="xmas-bulb-wrap"><div class="xmas-bulb-wire"></div><div class="xmas-bulb y"></div></div>
+        <div class="xmas-bulb-wrap"><div class="xmas-bulb-wire"></div><div class="xmas-bulb b"></div></div>
+        <div class="xmas-bulb-wrap"><div class="xmas-bulb-wire"></div><div class="xmas-bulb w"></div></div>
+        <div class="xmas-bulb-wrap"><div class="xmas-bulb-wire"></div><div class="xmas-bulb r"></div></div>
+        <div class="xmas-bulb-wrap"><div class="xmas-bulb-wire"></div><div class="xmas-bulb g"></div></div>
+        <div class="xmas-bulb-wrap"><div class="xmas-bulb-wire"></div><div class="xmas-bulb y"></div></div>
+        <div class="xmas-bulb-wrap"><div class="xmas-bulb-wire"></div><div class="xmas-bulb b"></div></div>
+        <div class="xmas-bulb-wrap"><div class="xmas-bulb-wire"></div><div class="xmas-bulb w"></div></div>
+        <div class="xmas-bulb-wrap"><div class="xmas-bulb-wire"></div><div class="xmas-bulb r"></div></div>
+        <div class="xmas-bulb-wrap"><div class="xmas-bulb-wire"></div><div class="xmas-bulb g"></div></div>
+        <div class="xmas-bulb-wrap"><div class="xmas-bulb-wire"></div><div class="xmas-bulb y"></div></div>
+        <div class="xmas-bulb-wrap"><div class="xmas-bulb-wire"></div><div class="xmas-bulb b"></div></div>
+        <div class="xmas-bulb-wrap"><div class="xmas-bulb-wire"></div><div class="xmas-bulb w"></div></div>
       </div>
 
-      <!-- 10 · NDR Party Speakers -->
-      <div class="xmas-card">
-        <div class="xmas-corner-ornament">❄️</div>
-        <div class="xmas-card-img"><img src="assets/christmas/ndr-speakers.jpg" alt="NDR Party Speakers" loading="lazy"></div>
-        <div class="xmas-card-body">
-          <p class="xmas-card-name">NDR Party Speakers</p>
-          <p class="xmas-card-specs">Multiple Models (NDR-1097, NDR-1608, NDR-930) · High Power · Deep Bass</p>
-          <div class="xmas-price-row"><span class="xmas-price-contact">Contact for Price</span></div>
-          <button class="xmas-enquire-btn" onclick="openWhatsApp('NDR Party Speakers')">🎁 Enquire Now</button>
-        </div>
-      </div>
-
-      <!-- 11 · Gravix Smart Watch 2 / Boston Power Bank -->
-      <div class="xmas-card">
-        <div class="xmas-corner-ornament">🎄</div>
-        <div class="xmas-card-img"><img src="assets/christmas/boston-powerbank.jpg" alt="Green Lion Boston 20000mAh Power Bank" loading="lazy"></div>
-        <div class="xmas-card-body">
-          <p class="xmas-card-name">Green Lion Boston 20000mAh Power Bank</p>
-          <p class="xmas-card-specs">PD 20W · QC 3.0 · USB-C · LED Indicators · Fast Charge</p>
-          <div class="xmas-price-row"><span class="xmas-price-contact">Contact for Price</span></div>
-          <button class="xmas-enquire-btn" onclick="openWhatsApp('Boston 20000mAh Power Bank')">🎁 Enquire Now</button>
-        </div>
-      </div>
-
-      <!-- 12 · Blow Wave Dryer -->
-      <div class="xmas-card">
-        <div class="xmas-corner-ornament">⭐</div>
-        <div class="xmas-card-img"><img src="assets/christmas/blowwave-dryer.jpg" alt="Green Lion Blow Wave Hair Dryer" loading="lazy"></div>
-        <div class="xmas-card-body">
-          <p class="xmas-card-name">Green Lion Blow Wave Hair Dryer</p>
-          <p class="xmas-card-specs">850W · Ultra Quiet Motor · 2 Speed Settings · Cool Shot</p>
-          <div class="xmas-price-row"><span class="xmas-price-contact">Contact for Price</span></div>
-          <button class="xmas-enquire-btn" onclick="openWhatsApp('Blow Wave Hair Dryer')">🎁 Enquire Now</button>
-        </div>
-      </div>
-
-      <!-- 13 · Grip Master -->
-      <div class="xmas-card">
-        <div class="xmas-corner-ornament">❄️</div>
-        <div class="xmas-card-img"><img src="assets/christmas/grip-master.jpg" alt="Green Lion Grip Master Hand Grip Strengthener" loading="lazy"></div>
-        <div class="xmas-card-body">
-          <p class="xmas-card-name">Green Lion Grip Master Strengthener</p>
-          <p class="xmas-card-specs">5–100kg Resistance · Digital Display · Built-in Counter · Ergonomic</p>
-          <div class="xmas-price-row"><span class="xmas-price-contact">Contact for Price</span></div>
-          <button class="xmas-enquire-btn" onclick="openWhatsApp('Grip Master Hand Grip Strengthener')">🎁 Enquire Now</button>
-        </div>
-      </div>
-
-      <!-- 14 · Samsung Galaxy Watch Ultra 2 -->
-      <div class="xmas-card">
-        <div class="xmas-corner-ornament">🎄</div>
-        <div class="xmas-card-img"><img src="assets/christmas/galaxy-watch-ultra2.jpg" alt="Samsung Galaxy Watch Ultra 2" loading="lazy"></div>
-        <div class="xmas-card-body">
-          <p class="xmas-card-name">Samsung Galaxy Watch Ultra 2</p>
-          <p class="xmas-card-specs">Premium Smartwatch · Advanced Health Monitoring · GPS · Titanium</p>
-          <div class="xmas-price-row"><span class="xmas-price-contact">Contact for Price</span></div>
-          <button class="xmas-enquire-btn" onclick="openWhatsApp('Samsung Galaxy Watch Ultra 2')">🎁 Enquire Now</button>
-        </div>
-      </div>
-
-      <!-- 15 · Samsung Galaxy Watch 9 -->
-      <div class="xmas-card">
-        <div class="xmas-corner-ornament">⭐</div>
-        <div class="xmas-card-img"><img src="assets/christmas/galaxy-watch9.jpg" alt="Samsung Galaxy Watch 9" loading="lazy"></div>
-        <div class="xmas-card-body">
-          <p class="xmas-card-name">Samsung Galaxy Watch 9</p>
-          <p class="xmas-card-specs">Advanced Health Tracking · GPS · Cellular · Sleep Coach</p>
-          <div class="xmas-price-row"><span class="xmas-price-contact">Contact for Price</span></div>
-          <button class="xmas-enquire-btn" onclick="openWhatsApp('Samsung Galaxy Watch 9')">🎁 Enquire Now</button>
-        </div>
-      </div>
-
-      <!-- 16 · Keyboards -->
-      <div class="xmas-card">
-        <div class="xmas-corner-ornament">🎄</div>
-        <div class="xmas-card-img"><img src="assets/christmas/keyboards.jpg" alt="HY-6101 Keyboard and Miles 3738 Keyboard" loading="lazy"></div>
-        <div class="xmas-card-body">
-          <p class="xmas-card-name">HY-6101 & Miles 3738 Keyboards</p>
-          <p class="xmas-card-specs">HY-6101: 61 Keys Compact · Miles 3738: 37 Keys Electronic</p>
-          <div class="xmas-price-row">
-            <div class="xmas-price-multi">
-              <span>HY-6101 61 Key — $24</span>
-              <span>Miles 3738 — $16</span>
-            </div>
-          </div>
-          <button class="xmas-enquire-btn" onclick="openWhatsApp('HY-6101 / Miles 3738 Keyboard')">🎁 Enquire Now</button>
-        </div>
-      </div>
-
-      <!-- 17 · Storage Bag -->
-      <div class="xmas-card">
-        <div class="xmas-corner-ornament">❄️</div>
-        <div class="xmas-card-img"><img src="assets/christmas/storage-bag.jpg" alt="Travel Storage Bag" loading="lazy"></div>
-        <div class="xmas-card-body">
-          <p class="xmas-card-name">Travel Storage Bag</p>
-          <p class="xmas-card-specs">Multiple Compartments · Water Resistant · Durable Material · Compact</p>
-          <div class="xmas-price-row"><span class="xmas-price-contact">Contact for Price</span></div>
-          <button class="xmas-enquire-btn" onclick="openWhatsApp('Travel Storage Bag')">🎁 Enquire Now</button>
-        </div>
-      </div>
-
-      <!-- 18 · Squeeze Toys -->
-      <div class="xmas-card">
-        <div class="xmas-corner-ornament">🎁</div>
-        <div class="xmas-card-img"><img src="assets/christmas/squeeze-toys.jpg" alt="Squeeze Toys Stress Balls" loading="lazy"></div>
-        <div class="xmas-card-body">
-          <p class="xmas-card-name">Squeeze Toys / Stress Balls</p>
-          <p class="xmas-card-specs">12 Pcs Box · Assorted Fun Shapes · Soft Squeeze · Great Gift</p>
-          <div class="xmas-price-row"><span class="xmas-price-contact">Contact for Price</span></div>
-          <button class="xmas-enquire-btn" onclick="openWhatsApp('Squeeze Toys Stress Balls')">🎁 Enquire Now</button>
-        </div>
+      <!-- Products grid (dynamic from DB) -->
+      <div class="xmas-grid" id="xmasGrid">
+        <p class="xmas-empty">Loading Christmas deals…</p>
       </div>
 
     </div>
   </div>
+
+  <!-- Bottom garland -->
+  <div class="xmas-bottom-garland" aria-hidden="true">
+    <svg viewBox="0 0 1200 50" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,42 Q100,18 200,40 Q300,18 400,40 Q500,18 600,40 Q700,18 800,40 Q900,18 1000,40 Q1100,18 1200,40" stroke="#1f4020" stroke-width="2" fill="none"/>
+      <circle cx="100" cy="18" r="8" fill="#ef4444" opacity=".8"/>
+      <circle cx="300" cy="18" r="6" fill="#eab308" opacity=".8"/>
+      <circle cx="500" cy="18" r="8" fill="#22c55e" opacity=".8"/>
+      <circle cx="700" cy="18" r="6" fill="#3b82f6" opacity=".8"/>
+      <circle cx="900" cy="18" r="8" fill="#ef4444" opacity=".8"/>
+      <circle cx="1100" cy="18" r="6" fill="#eab308" opacity=".8"/>
+      <circle cx="200" cy="40" r="6" fill="#22c55e" opacity=".7"/>
+      <circle cx="400" cy="40" r="8" fill="#e0e7ff" opacity=".7"/>
+      <circle cx="600" cy="40" r="6" fill="#ef4444" opacity=".7"/>
+      <circle cx="800" cy="40" r="8" fill="#eab308" opacity=".7"/>
+      <circle cx="1000" cy="40" r="6" fill="#3b82f6" opacity=".7"/>
+    </svg>
+  </div>
+
 </section>
+
 
 <!-- ── NEW ARRIVALS ─────────────────────────────────────────────── -->
 <section class="section reveal" id="new-arrivals" style="background:var(--bg);border-top:1px solid var(--border)">
@@ -5732,8 +5661,22 @@ function startBnCountdown(endDate) {
 }
 
 
+
 // ── Christmas ─────────────────────────────────────────────────────
 let xmasTimer = null;
+
+(function initXmasStars() {
+  const container = document.getElementById('xmasStars');
+  if (!container) return;
+  for (let i = 0; i < 40; i++) {
+    const s = document.createElement('div');
+    s.className = 'xmas-star';
+    const size = Math.random() * 2 + 1;
+    s.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-duration:${2+Math.random()*3}s;animation-delay:${Math.random()*4}s`;
+    container.appendChild(s);
+  }
+})();
+
 async function loadChristmas() {
   try {
     const cfg = await sbFetch('/rest/v1/pt_christmas_config?id=eq.1&select=*');
@@ -5741,9 +5684,60 @@ async function loadChristmas() {
     const c = cfg[0];
     const end = c.end_date ? new Date(c.end_date) : null;
     if (end && end < new Date()) return;
+
+    const prods = await sbFetch('/rest/v1/pt_products?is_christmas=eq.true&select=id,name,description,price,image_url,christmas_price&order=name.asc');
+    if (!prods || !prods.length) return;
+
     document.getElementById('christmas').style.display = '';
+    renderXmasGrid(prods);
     if (end) startXmasCountdown(end);
   } catch(e) { /* silent */ }
+}
+
+function renderXmasGrid(prods) {
+  const grid = document.getElementById('xmasGrid');
+  if (!prods.length) { grid.innerHTML = '<p class="xmas-empty">No Christmas deals right now — check back soon! 🎄</p>'; return; }
+  const ornaments = ['🎄','❄️','⭐','🎁','🔔','🦌'];
+  grid.innerHTML = prods.map((p, i) => {
+    const img = p.image_url
+      ? `<img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy">`
+      : `<div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:3rem;opacity:.2">🎄</div>`;
+    const xPrice = p.christmas_price;
+    const orig = p.price;
+    const disc = (xPrice && orig && orig > xPrice) ? Math.round(100 - (xPrice / orig) * 100) : null;
+    const priceHtml = xPrice
+      ? `<span class="xmas-price-new">$${Number(xPrice).toFixed(2)}</span>${(orig && orig > xPrice) ? `<span class="xmas-price-old">$${Number(orig).toFixed(2)}</span>` : ''}`
+      : orig
+        ? `<span class="xmas-price-new">$${Number(orig).toFixed(2)}</span>`
+        : `<span class="xmas-price-contact">Contact for Price</span>`;
+    const orn = ornaments[i % ornaments.length];
+    return `<div class="xmas-card" onclick="xmasEnquire(${p.id},'${esc(p.name).replace(/'/g,"\\'")}')">
+      <div class="xmas-card-img">
+        ${img}
+        ${disc ? `<div class="xmas-disc-badge">-${disc}%</div>` : ''}
+        <div class="xmas-ribbon">${orn}</div>
+      </div>
+      <div class="xmas-card-body">
+        <p class="xmas-card-name">${esc(p.name)}</p>
+        ${p.description ? `<p class="xmas-card-desc">${esc(p.description)}</p>` : ''}
+        <div class="xmas-price-row">${priceHtml}</div>
+        <button class="xmas-add-btn">🎁 &nbsp;Enquire Now</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function xmasEnquire(id, name) {
+  const waEl = document.getElementById('trustWaChat');
+  const waHref = waEl ? waEl.href : null;
+  let waNum = '';
+  if (waHref && waHref.includes('wa.me')) {
+    const match = waHref.match(/wa\.me\/([0-9]+)/);
+    if (match) waNum = match[1];
+  }
+  const msg = encodeURIComponent(`Hello! I'm interested in the ${name} from your Christmas Specials 🎄 Could you please share more details and pricing?`);
+  const url = waNum ? `https://wa.me/${waNum}?text=${msg}` : `https://wa.me/?text=${msg}`;
+  window.open(url, '_blank');
 }
 
 function startXmasCountdown(endDate) {
@@ -5766,18 +5760,6 @@ function startXmasCountdown(endDate) {
   xmasTimer = setInterval(tick, 1000);
 }
 
-function openWhatsApp(productName) {
-  const waEl = document.getElementById('trustWaChat');
-  const waHref = waEl ? waEl.href : null;
-  let waNum = '';
-  if (waHref && waHref.includes('wa.me')) {
-    const match = waHref.match(/wa\.me\/([0-9]+)/);
-    if (match) waNum = match[1];
-  }
-  const msg = encodeURIComponent(`Hello! I'm interested in the ${productName} from your Christmas Specials. Could you please provide more details and pricing?`);
-  const url = waNum ? `https://wa.me/${waNum}?text=${msg}` : `https://wa.me/?text=${msg}`;
-  window.open(url, '_blank');
-}
 
 
 // ── Feedback modal ────────────────────────────────────────────────
