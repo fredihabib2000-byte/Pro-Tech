@@ -398,7 +398,9 @@ button { cursor: pointer; font-family: inherit; border: none; }
   .bottom-bar {
     display: grid; grid-template-columns: 1fr 1fr 78px 1fr 1fr; align-items: center;
     position: fixed; z-index: 140; height: 66px; padding: 0 6px;
-    left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    left: 12px; right: 12px;
+    /* base bottom; JS will override on iOS Safari via visualViewport */
+    bottom: calc(max(env(safe-area-inset-bottom, 10px), 10px) + 10px);
     background: color-mix(in srgb, var(--surface) 80%, transparent);
     backdrop-filter: blur(22px) saturate(1.6); -webkit-backdrop-filter: blur(22px) saturate(1.6);
     border: 1px solid color-mix(in srgb, var(--fg) 12%, transparent); border-radius: 26px;
@@ -433,8 +435,8 @@ button { cursor: pointer; font-family: inherit; border: none; }
   .bb-badge.red { background: #ef4444; color: #fff; }
   .bb-badge:empty { display: none; }
   .bb-badge.bump { animation: bbBump .3s ease; }
-  #waBtn { bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
-  .toast { bottom: calc(112px + env(safe-area-inset-bottom, 0px)); left: 20px; right: 20px; text-align: center; }
+  #waBtn { bottom: calc(100px + max(env(safe-area-inset-bottom, 10px), 10px)); }
+  .toast { bottom: calc(112px + max(env(safe-area-inset-bottom, 10px), 10px)); left: 20px; right: 20px; text-align: center; }
 }
 
 /* ── Hero Banner ───────────────────────────────────────────────── */
@@ -6289,6 +6291,23 @@ function closeMobileNav() {
       if (e.isIntersecting) { section = e.target === hero ? 'home' : 'shop'; refreshActive(); }
     }), { threshold: 0.35 });
     hero && io.observe(hero); prods && io.observe(prods);
+  }
+
+  // iOS Safari: keep bottom bar above browser chrome using visualViewport API
+  if (window.visualViewport && /iPhone|iPad|iPod/.test(navigator.userAgent)) {
+    function syncBarToViewport() {
+      if (window.innerWidth > 720) return;
+      const vv = window.visualViewport;
+      // Gap between bottom of visual viewport and bottom of layout viewport = browser chrome height
+      const chromeH = window.innerHeight - vv.offsetTop - vv.height;
+      // Safe area bottom (home indicator) in px
+      const sab = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('padding-bottom')) || 0;
+      const targetBottom = Math.max(chromeH + 10, 10);
+      bar.style.bottom = targetBottom + 'px';
+    }
+    window.visualViewport.addEventListener('resize', syncBarToViewport);
+    window.visualViewport.addEventListener('scroll', syncBarToViewport);
+    syncBarToViewport();
   }
 })();
 
