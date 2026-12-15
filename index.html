@@ -2712,7 +2712,7 @@ body.mn-open #waBtn, body.mn-open .feed-fab { display: none !important; }
 .xmas-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 @media(max-width:1100px){.xmas-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:720px){.xmas-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
-@media(max-width:420px){.xmas-grid{grid-template-columns:1fr;gap:10px}}
+}
 
 /* ── Card ── */
 .xmas-card{background:linear-gradient(160deg,#1a0808 0%,#0f0505 60%,#0d0d0d 100%);border:1px solid rgba(220,38,38,.25);border-radius:18px;overflow:hidden;transition:all .3s cubic-bezier(.4,0,.2,1);position:relative;cursor:pointer}
@@ -2740,6 +2740,23 @@ body.mn-open #waBtn, body.mn-open .feed-fab { display: none !important; }
 .xmas-add-btn:hover{background:linear-gradient(135deg,#dc2626,#b91c1c);box-shadow:0 6px 24px rgba(220,38,38,.45),0 0 40px rgba(220,38,38,.15);transform:translateY(-1px)}
 .xmas-add-btn:hover::before{opacity:1}
 .xmas-empty{grid-column:1/-1;text-align:center;padding:3rem;color:#3a5a3a;font-size:.9rem}
+/* Mobile: 2 compact cards per row */
+@media(max-width:480px){
+.xmas-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.xmas-card{border-radius:14px}
+.xmas-card-img{aspect-ratio:1}
+.xmas-wish-btn{top:6px;left:6px;width:28px;height:28px}
+.xmas-wish-btn svg{width:14px;height:14px}
+.xmas-ribbon{top:6px;right:6px;font-size:.95rem}
+.xmas-disc-badge{top:6px;left:6px;font-size:.58rem;padding:3px 7px}
+.xmas-card-body{padding:9px 9px 10px}
+.xmas-card-name{font-size:.78rem;margin-bottom:4px}
+.xmas-card-desc{display:none}
+.xmas-price-row{gap:5px;margin-bottom:8px;min-height:22px;flex-wrap:wrap}
+.xmas-price-new{font-size:1rem}
+.xmas-price-old{font-size:.7rem}
+.xmas-price-contact{font-size:.66rem;padding:3px 7px}
+.xmas-add-btn{padding:8px 4px;font-size:.72rem;border-radius:8px;white-space:nowrap}
 
 /* ── Pine tree corner decos ── */
 .xmas-tree-left,.xmas-tree-right{position:absolute;bottom:0;opacity:.18;pointer-events:none;z-index:0}
